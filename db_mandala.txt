@@ -1,0 +1,87 @@
+CREATE TABLE categorias (
+    categoria_id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL
+);
+
+INSERT INTO categorias (nome) VALUES 
+('Cafés'),
+('Doces'),
+('Sucos Naturais'),
+('Salgados');
+
+CREATE TABLE usuarios (
+    usuario_id SERIAL PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL,
+    telefone VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(200) NOT NULL
+);
+
+INSERT INTO usuarios (
+    nome, email, telefone, senha
+) VALUES 
+('Fabiana ABC', 'fabiana@gmail.com', '(19) 9 9988-1212', md5('fabiana1234')), 
+('Willian ABC', 'willian@gmail.com', '(19) 9 9876-4545', md5('willian1234')), 
+('Vanessa ABC', 'vanessa@gmail.com', '(19) 9 7878-1212', md5('vanessa1234')), 
+('Antônio ABC', 'antonio@gmail.com', '(19) 9 4545-1212', md5('antonio1234')), 
+('Carlos ABC', 'carlos@gmail', '(19) 9 3434-3434', md5('carlos1234'));
+
+CREATE TABLE produtos (
+    produto_id SERIAL PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL,
+    descricao TEXT,
+    preco DECIMAL(10,2) NOT NULL,
+    imagem_url VARCHAR(300),
+    categoria_id INTEGER NOT NULL,
+    FOREIGN KEY (categoria_id) REFERENCES categorias(categoria_id)
+);
+
+INSERT INTO produtos (nome, descricao, preco, imagem_url, categoria_id) VALUES
+('Café Mandala Cósmica', 'Blend artesanal com especiarias e toque floral', 14.00, 'cafe_mandala_cosmica.jpg', 1),
+('Café Raiz Hippie', 'Café orgânico com canela, noz-moscada e espuma cremosa', 13.50, 'cafe_raiz_hippie.jpg', 1),
+('Suco Aurora Solar', 'Suco natural de laranja, manga e cúrcuma', 11.00, 'suco_aurora_solar.jpg', 3),
+('Suco Brisa Verde', 'Maçã verde, limão, hortelã e gengibre', 11.50, 'suco_brisa_verde.jpg', 3),
+('Empanada Harmonia', 'Empanada artesanal de legumes temperados', 9.00, 'empanada_harmonia.jpg', 4),
+('Pãozinho do Sol', 'Pão integral recheado com tomate seco e manjericão', 9.50, 'paozinho_do_sol.jpg', 4),
+('Doce Luz Interior', 'Bolo de cenoura integral com cobertura de cacau', 7.50, 'doce_luz_interior.jpg', 2),
+('Flor de Açúcar', 'Cookie artesanal de baunilha com gotas de chocolate', 6.50, 'flor_de_acucar.jpg', 2);
+
+
+CREATE TABLE contatos (
+    contato_id SERIAL PRIMARY KEY,
+    nome VARCHAR(200) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20),
+    mensagem TEXT NOT NULL,
+    data TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO contatos (nome, email, telefone, mensagem) VALUES
+('Ana Julia', 'ana@email.com', '(11) 98765-4321', 'Consulta endereço novo'),
+('Moises', 'moises@email.com', '(11) 97654-3210', 'Dúvida ingredientes');
+
+CREATE TABLE destaques (
+    destaque_id SERIAL PRIMARY KEY,
+    titulo VARCHAR(200) NOT NULL,
+    descricao TEXT,
+    produto_id INTEGER NOT NULL,
+    FOREIGN KEY (produto_id) REFERENCES produtos(produto_id)
+);
+
+INSERT INTO destaques (titulo, descricao, produto_id) VALUES
+('Lançamentos', 'Suco Brisa Verde', 4),
+('Mais Vendido', 'Doce Luz Interior', 7);
+
+CREATE TABLE avaliacoes (
+    avaliacao_id SERIAL PRIMARY KEY,
+    nome_cliente VARCHAR(200) NOT NULL,
+    nota INTEGER CHECK (nota >= 1 AND nota <= 5),
+    comentario TEXT,
+    data TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    produto_id INTEGER NOT NULL,
+    FOREIGN KEY (produto_id) REFERENCES produtos(produto_id)
+);
+
+INSERT INTO avaliacoes (nome_cliente, nota, comentario, produto_id) VALUES
+('Giovana', 5, 'Qualidade incrível', 2),
+('Carol', 5, 'Atendimento impecável', 3);
