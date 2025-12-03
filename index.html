@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Mandalas • Verde Musgo</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Adicione este estilo no head do index.html -->
+<style>
+    .loader {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid var(--musgo);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .loading {
+        text-align: center;
+        padding: 20px;
+    }
+</style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav container">
+            <h1 class="logo">Café Mandalas</h1>
+
+            <ul>
+                <li><a href="#destaques">Destaques</a></li>
+                <li><a href="#produtos">Cardápio</a></li>
+                <li><a href="#avaliacoes">Avaliações</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="banner">
+        <h1>Mandalas Café</h1>
+    </section>
+
+    <!-- DESTAQUES -->
+    <section id="destaques" class="container">
+        <h2>Destaques</h2>
+        <div class="grid"></div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="container">
+        <h2>Nosso Cardápio</h2>
+        <div class="grid"></div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section id="avaliacoes" class="container">
+        <h2>Avaliações dos Clientes</h2>
+        <div class="avaliacoes-list"></div>
+    </section>
+
+    <footer class="footer">
+        <p>© 2025 Café Mandalas — Feito com amor e café</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
